@@ -77,7 +77,11 @@ Laptop0 received no replies from PC0 in two four-request tests. ASA1 now listed 
 | Decapsulated / decrypted | 0 / 0 |
 | Send / receive errors | 1 / 0 |
 
-These counters show outbound encryption on ASA1. They do not establish delivery to ASA0. The next check is to compare counter changes on both peers during one new ping test and verify PC0's local gateway connectivity.
+These counters show outbound encryption on ASA1. They do not establish delivery to ASA0. The next check is to compare counter changes on both peers during one new ping test.
+
+## Reverse-direction test
+
+PC0 (192.168.1.5/24) received four of four replies from its gateway (192.168.1.1), averaging 1 ms. Two ping tests to Laptop0 (192.168.2.10) returned zero of eight replies. Both endpoints reached their own gateways, but cross-site pings failed in both directions. The point of failure remains unconfirmed.
 
 ## Verification procedure
 
