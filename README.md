@@ -22,6 +22,19 @@ flowchart TD
 
 The two firewalls connect directly in this simulation. The link indicators show physical connectivity. To demonstrate IPsec protection, compare the firewall counters before and after sending traffic between sites.
 
+## ASA0 initial results
+
+| Interface | Address | State | Role |
+| --- | --- | --- | --- |
+| VLAN 1 | 192.168.1.1/24 | up/up | Site A LAN |
+| VLAN 2 | 203.0.113.1/30 | up/up | Link to ASA1 |
+
+ASA0 has a static route to Site B (192.168.2.0/24) via 203.0.113.2 on the outside interface. This specific route covers Site B even without a default route.
+
+The first check showed no IKEv1, IKEv2 or IPsec security associations on ASA0. The next test is to send traffic between the LANs and check both firewalls again for negotiated associations and increasing packet counters.
+
+[Interfaces and routes](screenshots/asa0-routes.png) · [Initial VPN state](screenshots/asa0-vpn.png)
+
 ## Verification procedure
 
 1. Open **Desktop → Command Prompt** on PC0, Laptop0 and Laptop1. Run `ipconfig` and record each IPv4 address, mask and default gateway.
