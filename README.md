@@ -81,7 +81,11 @@ A later check on ASA0 showed 8 packets encrypted, 11 decrypted and zero send or 
 
 ## Reverse-direction test
 
-PC0 (192.168.1.5/24) received four of four replies from its gateway (192.168.1.1), averaging 1 ms. Two ping tests to Laptop0 (192.168.2.10) returned zero of eight replies. Both endpoints reached their own gateways, but cross-site pings failed in both directions. The point of failure remains unconfirmed.
+PC0 (192.168.1.5/24) received four of four replies from its gateway (192.168.1.1), averaging 1 ms. Two ping tests to Laptop0 (192.168.2.10) returned zero of eight replies. Both endpoints reached their own gateways, but cross-site pings failed in both directions. Packet Tracer Simulation Mode traced the return packet to ASA0.
+
+## Why the reply stopped
+
+ASA0 matched the ESP security association and decrypted an ICMP echo reply from Laptop0 (192.168.2.10) to PC0 (192.168.1.5). It found a forwarding entry, then reported that lower-to-higher security traffic required an explicit permit. ASA0 had an OUTSIDE_IN list defined but no inbound binding on the outside interface in the captured configuration. The next test is a scoped inbound ICMP permit followed by a repeat ping. The fix is pending verification.
 
 ## Verification procedure
 
