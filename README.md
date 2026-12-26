@@ -51,7 +51,7 @@ Laptop0 later showed DHCP selected and a self-assigned address of 169.254.88.173
 
 The exported ASA1 running configuration showed **no IPv4 address on VLAN 1 (inside)**. VLAN 2 (outside) had 203.0.113.2/30. The LAN object defines 192.168.2.0/24 but does not assign a gateway address.
 
-After the configuration merge, ASA1's running configuration showed 192.168.2.1/24 on VLAN 1. It also showed a static route to 192.168.1.0/24 via 203.0.113.1 on the outside interface. The next checks are DHCP renewal and local gateway reachability. The revised simulation and VPN traffic have yet to be verified.
+After the configuration merge, ASA1's running configuration showed 192.168.2.1/24 on VLAN 1. It also showed a static route to 192.168.1.0/24 via 203.0.113.1 on the outside interface. Laptop0 retried DHCP after the change and displayed `DHCP request failed.` The gateway field remained 0.0.0.0. The DHCP pool, service status and local gateway reachability still need checking. The revised simulation and VPN traffic have yet to be verified.
 
 ## Verification procedure
 
