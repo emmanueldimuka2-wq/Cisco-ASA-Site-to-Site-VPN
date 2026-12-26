@@ -9,6 +9,18 @@ I built a two-site network in Cisco Packet Tracer using two ASA 5505 firewalls. 
 | [PC0 → Laptop0](screenshots/pc0-to-laptop0.png) | 8/8 | 0% | 13 ms, 15 ms |
 | [Laptop0 → PC0](screenshots/laptop0-to-pc0.png) | 8/8 | 0% | 15 ms, 14 ms |
 
+## IPsec verification
+
+On ASA0, `show crypto ipsec sa` showed the same inbound and outbound ESP associations across both captures. The counters grew in both directions during troubleshooting.
+
+| ASA0 packet counter | Earlier | Final | Change |
+| --- | ---: | ---: | ---: |
+| Encrypted | 8 | 28 | +20 |
+| Decrypted | 11 | 31 | +20 |
+| Send / receive errors | 0 / 0 | 0 / 0 | 0 / 0 |
+
+These cumulative counts cover more than the final ping tests. The ping results demonstrate end-to-end connectivity, while the counters show IPsec processing on the firewall. ASA0 also confirmed that it copied its running configuration to startup configuration.
+
 ## Network topology
 
 ```mermaid
