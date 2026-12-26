@@ -2,7 +2,7 @@
 
 I built a two-site network in Cisco Packet Tracer using two ASA 5505 firewalls. The goal is to carry traffic between PC0 and the two laptops over an IPsec tunnel and verify encryption on both firewalls.
 
-**Lab status** — The topology is documented. Tunnel negotiation, encrypted traffic and end-to-end reachability still need verification. The simulation will be added after a credential review.
+**Lab status** — ASA0 established IKEv1 with ASA1. Both cross-site ping tests failed, and ASA0 reported no IPsec security associations.
 
 ## Network topology
 
@@ -57,7 +57,15 @@ After the configuration merge, ASA1's running configuration showed 192.168.2.1/2
 
 After the pool change, Laptop0 reported a successful DHCP request. It received 192.168.2.10/24 with ASA1 (192.168.2.1) as its default gateway. No DNS server was assigned. Laptop1 received 192.168.2.11/24 through DHCP with the same gateway.
 
-Laptop0 received all four replies from 192.168.2.1 (0% loss, 2 ms average). Its first request to PC0 (192.168.1.5) timed out. The final cross-site ping statistics and IPsec counters are still pending.
+Laptop0 received all four replies from 192.168.2.1 (0% loss, 2 ms average).
+
+## Cross-site test from Laptop0
+
+Laptop0 (192.168.2.10) sent two sets of four echo requests to PC0 (192.168.1.5). Neither test received a reply (0/8 overall).
+
+ASA0 showed one active IKEv1 LAN-to-LAN association with 203.0.113.2 as the peer. ASA0 was the responder in QM_IDLE. At the same check, `show crypto ipsec sa` reported no IPsec associations. Encrypted forwarding remains unverified.
+
+Next, compare the crypto map entries, mirrored traffic selectors and IPsec transform sets on the two firewalls.
 
 ## Verification procedure
 
