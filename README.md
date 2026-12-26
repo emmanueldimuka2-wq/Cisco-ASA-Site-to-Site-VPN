@@ -2,7 +2,7 @@
 
 I built a two-site network in Cisco Packet Tracer using two ASA 5505 firewalls. The goal is to carry traffic between PC0 and the two laptops over an IPsec tunnel and verify encryption on both firewalls.
 
-**Lab status** — ASA1 now encrypts outbound traffic. Cross-site ping still fails, and return traffic remains unverified.
+**Lab status** — Both firewalls established IPsec associations. ASA0 encrypted and decrypted traffic, but cross-site pings timed out.
 
 ## Network topology
 
@@ -77,7 +77,7 @@ Laptop0 received no replies from PC0 in two four-request tests. ASA1 now listed 
 | Decapsulated / decrypted | 0 / 0 |
 | Send / receive errors | 1 / 0 |
 
-These counters show outbound encryption on ASA1. They do not establish delivery to ASA0. The next check is to compare counter changes on both peers during one new ping test.
+A later check on ASA0 showed 8 packets encrypted, 11 decrypted and zero send or receive errors. Its inbound and outbound ESP identifiers matched the opposite directions on ASA1. The two snapshots were taken at different times, so their counts cannot be compared directly. The counters alone do not identify individual echo replies.
 
 ## Reverse-direction test
 
