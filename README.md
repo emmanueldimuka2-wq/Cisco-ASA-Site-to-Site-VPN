@@ -35,6 +35,16 @@ The first check showed no IKEv1, IKEv2 or IPsec security associations on ASA0. T
 
 [Interfaces and routes](screenshots/asa0-routes.png) · [Initial VPN state](screenshots/asa0-vpn.png)
 
+## Initial endpoint checks
+
+| Device | FastEthernet0 IPv4 | Default gateway |
+| --- | --- | --- |
+| PC0 | 192.168.1.5/24 | 192.168.1.1 |
+| Laptop0 | Unassigned (0.0.0.0) | None |
+| Laptop1 | Link-local (169.254.74.9/16) | None |
+
+PC0 uses ASA0 as its gateway. Neither laptop has an address on the 192.168.2.0/24 network in ASA0's static route. Before testing IPsec, verify ASA1's inside address and mask, then configure the laptops and check local connectivity.
+
 ## Verification procedure
 
 1. Open **Desktop → Command Prompt** on PC0, Laptop0 and Laptop1. Run `ipconfig` and record each IPv4 address, mask and default gateway.
