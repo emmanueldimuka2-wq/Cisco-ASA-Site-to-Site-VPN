@@ -2,7 +2,7 @@
 
 I built a two-site network in Cisco Packet Tracer using two ASA 5505 firewalls. The goal is to carry traffic between PC0 and the two laptops over an IPsec tunnel and verify encryption on both firewalls.
 
-**Lab status** — Both firewalls established IPsec associations. ASA0 encrypted and decrypted traffic, but cross-site pings timed out.
+**PC0 reached Laptop0 across the VPN.** The final two tests returned 8 of 8 replies. A fresh test initiated from Laptop0 is pending. [View the ping results](screenshots/pc0-to-laptop0.png)
 
 ## Network topology
 
@@ -31,7 +31,7 @@ The two firewalls connect directly in this simulation. The link indicators show 
 
 ASA0 has a static route to Site B (192.168.2.0/24) via 203.0.113.2 on the outside interface. This specific route covers Site B even without a default route.
 
-The first check showed no IKEv1, IKEv2 or IPsec security associations on ASA0. The next test is to send traffic between the LANs and check both firewalls again for negotiated associations and increasing packet counters.
+The first check showed no IKEv1, IKEv2 or IPsec security associations on ASA0.
 
 [Interfaces and routes](screenshots/asa0-routes.png) · [Initial VPN state](screenshots/asa0-vpn.png)
 
@@ -63,7 +63,7 @@ Laptop0 received all four replies from 192.168.2.1 (0% loss, 2 ms average).
 
 Laptop0 (192.168.2.10) sent two sets of four echo requests to PC0 (192.168.1.5). Neither test received a reply (0/8 overall).
 
-ASA0 showed one active IKEv1 LAN-to-LAN association with 203.0.113.2 as the peer. ASA0 was the responder in QM_IDLE. At the same check, `show crypto ipsec sa` reported no IPsec associations. Encrypted forwarding remains unverified.
+ASA0 showed one active IKEv1 LAN-to-LAN association with 203.0.113.2 as the peer. ASA0 was the responder in QM_IDLE. At the same check, `show crypto ipsec sa` reported no IPsec associations. Encrypted forwarding was unverified at this stage.
 
 ASA1 showed the corresponding active IKEv1 session as initiator and no IPsec associations. Initially both outside crypto maps used VPN_TRAFFIC and matching transform sets. ASA1's first matching rule selects all IP traffic from Site B to Site A, while ASA0 selects only ICMP. Both firewalls were then configured to use mirrored SITE_VPN selectors for IP traffic between the two LANs.
 
@@ -85,7 +85,19 @@ PC0 (192.168.1.5/24) received four of four replies from its gateway (192.168.1.1
 
 ## Why the reply stopped
 
-ASA0 matched the ESP security association and decrypted an ICMP echo reply from Laptop0 (192.168.2.10) to PC0 (192.168.1.5). It found a forwarding entry, then reported that lower-to-higher security traffic required an explicit permit. ASA0 had an OUTSIDE_IN list defined but no inbound binding on the outside interface in the captured configuration. The next test is a scoped inbound ICMP permit followed by a repeat ping. The fix is pending verification.
+ASA0 matched the ESP security association and decrypted an ICMP echo reply from Laptop0 (192.168.2.10) to PC0 (192.168.1.5). It found a forwarding entry, then reported that lower-to-higher security traffic required an explicit permit. ASA0 had an OUTSIDE_IN list defined but no inbound binding on the outside interface in the captured configuration.
+
+## Connectivity after the ASA0 policy change
+
+The change targeted inbound ICMP from 192.168.2.0/24 to 192.168.1.0/24 on ASA0's outside interface. PC0 first received one reply out of four. The following two tests to Laptop0 returned all eight replies.
+
+| PC0 to 192.168.2.10 | Replies | Loss | Average round trip |
+| --- | ---: | ---: | ---: |
+| First partial success | 1/4 | 75% | 10 ms |
+| Repeat 1 | 4/4 | 0% | 13 ms |
+| Repeat 2 | 4/4 | 0% | 15 ms |
+
+![PC0 ping results showing recovery across three runs](screenshots/pc0-to-laptop0.png)
 
 ## Verification procedure
 
