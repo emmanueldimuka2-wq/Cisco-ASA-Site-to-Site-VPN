@@ -2,7 +2,12 @@
 
 I built a two-site network in Cisco Packet Tracer using two ASA 5505 firewalls. The goal is to carry traffic between PC0 and the two laptops over an IPsec tunnel and verify encryption on both firewalls.
 
-**PC0 reached Laptop0 across the VPN.** The final two tests returned 8 of 8 replies. A fresh test initiated from Laptop0 is pending. [View the ping results](screenshots/pc0-to-laptop0.png)
+**Both sites successfully initiated pings across the VPN.** All 16 requests in the final four runs received replies. Earlier failures and the troubleshooting steps are documented below.
+
+| Direction | Replies in final two runs | Loss | Average round trip by run |
+| --- | ---: | ---: | --- |
+| [PC0 → Laptop0](screenshots/pc0-to-laptop0.png) | 8/8 | 0% | 13 ms, 15 ms |
+| [Laptop0 → PC0](screenshots/laptop0-to-pc0.png) | 8/8 | 0% | 15 ms, 14 ms |
 
 ## Network topology
 
@@ -98,6 +103,12 @@ The change targeted inbound ICMP from 192.168.2.0/24 to 192.168.1.0/24 on ASA0's
 | Repeat 2 | 4/4 | 0% | 15 ms |
 
 ![PC0 ping results showing recovery across three runs](screenshots/pc0-to-laptop0.png)
+
+### Reverse test after the policy change
+
+Laptop0 (192.168.2.10) initiated two successful ping tests to PC0 (192.168.1.5). The first run took 10–23 ms per reply and the second took 10–21 ms.
+
+![Laptop0 received all four replies in each of the last two tests](screenshots/laptop0-to-pc0.png)
 
 ## Verification procedure
 
