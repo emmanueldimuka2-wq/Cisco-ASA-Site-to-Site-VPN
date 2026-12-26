@@ -65,7 +65,7 @@ Laptop0 (192.168.2.10) sent two sets of four echo requests to PC0 (192.168.1.5).
 
 ASA0 showed one active IKEv1 LAN-to-LAN association with 203.0.113.2 as the peer. ASA0 was the responder in QM_IDLE. At the same check, `show crypto ipsec sa` reported no IPsec associations. Encrypted forwarding remains unverified.
 
-Next, compare the crypto map entries, mirrored traffic selectors and IPsec transform sets on the two firewalls.
+ASA1 showed the corresponding active IKEv1 session as initiator and no IPsec associations. Both outside crypto maps use VPN_TRAFFIC and matching transform sets. ASA1's first matching rule selects all IP traffic from Site B to Site A, while ASA0 selects only ICMP. The next test is to use mirrored local-to-remote IP rules and check whether the IPsec counters increase.
 
 ## Verification procedure
 
