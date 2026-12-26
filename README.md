@@ -55,7 +55,9 @@ After the configuration merge, ASA1's running configuration showed 192.168.2.1/2
 
 ## DHCP recovery on Site B
 
-After the pool change, Laptop0 reported a successful DHCP request. It received 192.168.2.10/24 with ASA1 (192.168.2.1) as its default gateway. No DNS server was assigned. The remaining checks are Laptop1's lease, gateway reachability and IPsec traffic between the sites.
+After the pool change, Laptop0 reported a successful DHCP request. It received 192.168.2.10/24 with ASA1 (192.168.2.1) as its default gateway. No DNS server was assigned. Laptop1 received 192.168.2.11/24 through DHCP with the same gateway.
+
+Laptop0 received all four replies from 192.168.2.1 (0% loss, 2 ms average). Its first request to PC0 (192.168.1.5) timed out. The final cross-site ping statistics and IPsec counters are still pending.
 
 ## Verification procedure
 
