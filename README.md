@@ -45,6 +45,14 @@ The first check showed no IKEv1, IKEv2 or IPsec security associations on ASA0. T
 
 PC0 uses ASA0 as its gateway. Neither laptop has an address on the 192.168.2.0/24 network in ASA0's static route. Before testing IPsec, verify ASA1's inside address and mask, then configure the laptops and check local connectivity.
 
+## ASA1 configuration review
+
+Laptop0 later showed DHCP selected and a self-assigned address of 169.254.88.173/16. Both laptops lacked an IPv4 gateway.
+
+The exported ASA1 running configuration showed **no IPv4 address on VLAN 1 (inside)**. VLAN 2 (outside) had 203.0.113.2/30. The LAN object defines 192.168.2.0/24 but does not assign a gateway address.
+
+The proposed inside address is 192.168.2.1/24. Confirm it is available before assigning it, then verify local connectivity and DHCP separately. The cause of the missing DHCP leases remains unconfirmed.
+
 ## Verification procedure
 
 1. Open **Desktop → Command Prompt** on PC0, Laptop0 and Laptop1. Run `ipconfig` and record each IPv4 address, mask and default gateway.
