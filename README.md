@@ -21,6 +21,8 @@ On ASA0, `show crypto ipsec sa` showed the same inbound and outbound ESP associa
 
 These cumulative counts cover more than the final ping tests. The ping results demonstrate end-to-end connectivity, while the counters show IPsec processing on the firewall. Both firewalls confirmed that they copied their running configurations to startup configuration. ASA0 copied 2,017 bytes and ASA1 copied 1,839 bytes.
 
+This Packet Tracer exercise uses simulated ASA 5505 firewalls with IKEv1 and 3DES. The settings are for the lab only.
+
 ## Network topology
 
 ```mermaid
@@ -60,7 +62,7 @@ The first check showed no IKEv1, IKEv2 or IPsec security associations on ASA0.
 | Laptop0 | Unassigned (0.0.0.0) | None |
 | Laptop1 | Link-local (169.254.74.9/16) | None |
 
-PC0 uses ASA0 as its gateway. Neither laptop has an address on the 192.168.2.0/24 network in ASA0's static route. Before testing IPsec, verify ASA1's inside address and mask, then configure the laptops and check local connectivity.
+PC0 used ASA0 as its gateway. Initially, neither laptop had an address on the 192.168.2.0/24 network in ASA0's static route.
 
 ## ASA1 configuration review
 
@@ -68,7 +70,7 @@ Laptop0 later showed DHCP selected and a self-assigned address of 169.254.88.173
 
 The exported ASA1 running configuration showed **no IPv4 address on VLAN 1 (inside)**. VLAN 2 (outside) had 203.0.113.2/30. The LAN object defines 192.168.2.0/24 but does not assign a gateway address.
 
-After the configuration merge, ASA1's running configuration showed 192.168.2.1/24 on VLAN 1. It also showed a static route to 192.168.1.0/24 via 203.0.113.1 on the outside interface. Laptop0 retried DHCP after the change and displayed `DHCP request failed.` The gateway field remained 0.0.0.0.  The revised simulation and VPN traffic have yet to be verified.
+After the configuration merge, ASA1's running configuration showed 192.168.2.1/24 on VLAN 1. It also showed a static route to 192.168.1.0/24 via 203.0.113.1 on the outside interface. Laptop0 retried DHCP after the change and displayed `DHCP request failed.` The gateway field remained 0.0.0.0.
 
 ## DHCP recovery on Site B
 
