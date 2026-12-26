@@ -2,7 +2,7 @@
 
 I built a two-site network in Cisco Packet Tracer using two ASA 5505 firewalls. The goal is to carry traffic between PC0 and the two laptops over an IPsec tunnel and verify encryption on both firewalls.
 
-**Lab status** — ASA0 established IKEv1 with ASA1. Both cross-site ping tests failed, and ASA0 reported no IPsec security associations.
+**Lab status** — ASA1 now encrypts outbound traffic. Cross-site ping still fails, and return traffic remains unverified.
 
 ## Network topology
 
@@ -65,7 +65,19 @@ Laptop0 (192.168.2.10) sent two sets of four echo requests to PC0 (192.168.1.5).
 
 ASA0 showed one active IKEv1 LAN-to-LAN association with 203.0.113.2 as the peer. ASA0 was the responder in QM_IDLE. At the same check, `show crypto ipsec sa` reported no IPsec associations. Encrypted forwarding remains unverified.
 
-ASA1 showed the corresponding active IKEv1 session as initiator and no IPsec associations. Both outside crypto maps use VPN_TRAFFIC and matching transform sets. ASA1's first matching rule selects all IP traffic from Site B to Site A, while ASA0 selects only ICMP. The next test is to use mirrored local-to-remote IP rules and check whether the IPsec counters increase.
+ASA1 showed the corresponding active IKEv1 session as initiator and no IPsec associations. Initially both outside crypto maps used VPN_TRAFFIC and matching transform sets. ASA1's first matching rule selects all IP traffic from Site B to Site A, while ASA0 selects only ICMP. Both firewalls were then configured to use mirrored SITE_VPN selectors for IP traffic between the two LANs.
+
+## Test after changing the VPN selectors
+
+Laptop0 received no replies from PC0 in two four-request tests. ASA1 now listed inbound and outbound IPsec identifiers for peer 203.0.113.1.
+
+| ASA1 counter | Observed value |
+| --- | ---: |
+| Encapsulated / encrypted | 3 / 3 |
+| Decapsulated / decrypted | 0 / 0 |
+| Send / receive errors | 1 / 0 |
+
+These counters show outbound encryption on ASA1. They do not establish delivery to ASA0. The next check is to compare counter changes on both peers during one new ping test and verify PC0's local gateway connectivity.
 
 ## Verification procedure
 
