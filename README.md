@@ -19,7 +19,7 @@ On ASA0, `show crypto ipsec sa` showed the same inbound and outbound ESP associa
 | Decrypted | 11 | 31 | +20 |
 | Send / receive errors | 0 / 0 | 0 / 0 | 0 / 0 |
 
-These cumulative counts cover more than the final ping tests. The ping results demonstrate end-to-end connectivity, while the counters show IPsec processing on the firewall. ASA0 also confirmed that it copied its running configuration to startup configuration.
+These cumulative counts cover more than the final ping tests. The ping results demonstrate end-to-end connectivity, while the counters show IPsec processing on the firewall. Both firewalls confirmed that they copied their running configurations to startup configuration. ASA0 copied 2,017 bytes and ASA1 copied 1,839 bytes.
 
 ## Network topology
 
