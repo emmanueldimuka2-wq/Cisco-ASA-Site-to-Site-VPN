@@ -25,19 +25,7 @@ This Packet Tracer exercise uses simulated ASA 5505 firewalls with IKEv1 and 3DE
 
 ## Network topology
 
-```mermaid
-flowchart TD
-  subgraph A["Site A"]
-    PC["PC0"] --- S0["Switch0 · Catalyst 2960-24TT"]
-    S0 --- F0["ASA0 · Cisco ASA 5505"]
-  end
-  F0 ---|Direct Ethernet link| F1
-  subgraph B["Site B"]
-    F1["ASA1 · Cisco ASA 5505"] --- S1["Switch1 · Catalyst 2960-24TT"]
-    S1 --- L0["Laptop0"]
-    S1 --- L1["Laptop1"]
-  end
-```
+![Packet Tracer topology showing PC0 connected through Switch0 and ASA0 to ASA1, Switch1 and both laptops](screenshots/network-topology.webp)
 
 The two firewalls connect directly in this simulation. The link indicators show physical connectivity. To demonstrate IPsec protection, compare the firewall counters before and after sending traffic between sites.
 
